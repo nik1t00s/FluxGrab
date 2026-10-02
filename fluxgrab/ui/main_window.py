@@ -20,9 +20,9 @@ from fluxgrab.services.history import HistoryStore
 from fluxgrab.services.preview import load_preview_image
 
 _STATUS_COLOR = {
-    "waiting": "#7f93bb",
-    "downloading": "#4c7df0",
-    "done": "#1db977",
+    "waiting": "#a7bbd1",
+    "downloading": "#65d6bb",
+    "done": "#65d6bb",
     "error": "#e05555",
 }
 
@@ -62,7 +62,7 @@ class FluxGrabApp(ctk.CTk):
         self.title("FluxGrab")
         self.geometry("1220x760")
         self.minsize(1100, 700)
-        self.configure(fg_color="#0b1020")
+        self.configure(fg_color="#101722")
 
         self.history_store = HistoryStore()
         self.history_items = self.history_store.load()
@@ -93,12 +93,12 @@ class FluxGrabApp(ctk.CTk):
         self.grid_columnconfigure(1, weight=2)
         self.grid_rowconfigure(0, weight=1)
 
-        self.left_panel = ctk.CTkFrame(self, corner_radius=28, fg_color="#121a2b")
+        self.left_panel = ctk.CTkScrollableFrame(self, corner_radius=28, fg_color="#172333")
         self.left_panel.grid(row=0, column=0, padx=(24, 12), pady=24, sticky="nsew")
         self.left_panel.grid_columnconfigure(0, weight=1)
         self.left_panel.grid_rowconfigure(3, weight=1)
 
-        self.right_panel = ctk.CTkFrame(self, corner_radius=28, fg_color="#101729")
+        self.right_panel = ctk.CTkScrollableFrame(self, corner_radius=28, fg_color="#131e2c")
         self.right_panel.grid(row=0, column=1, padx=(12, 24), pady=24, sticky="nsew")
         self.right_panel.grid_columnconfigure(0, weight=1)
         self.right_panel.grid_rowconfigure(1, weight=1)
@@ -111,7 +111,7 @@ class FluxGrabApp(ctk.CTk):
         self._build_formats_card()
 
     def _build_hero(self) -> None:
-        card = ctk.CTkFrame(self.left_panel, corner_radius=24, fg_color="#16233c")
+        card = ctk.CTkFrame(self.left_panel, corner_radius=24, fg_color="#1e3044")
         card.grid(row=0, column=0, padx=22, pady=(22, 14), sticky="ew")
         card.grid_columnconfigure(0, weight=1)
 
@@ -131,7 +131,7 @@ class FluxGrabApp(ctk.CTk):
         ).grid(row=1, column=0, padx=24, pady=(0, 18), sticky="w")
 
     def _build_input(self) -> None:
-        card = ctk.CTkFrame(self.left_panel, corner_radius=24, fg_color="#0f1728")
+        card = ctk.CTkFrame(self.left_panel, corner_radius=24, fg_color="#152231")
         card.grid(row=1, column=0, padx=22, pady=14, sticky="ew")
         card.grid_columnconfigure(0, weight=1)
         card.grid_columnconfigure(1, weight=0)
@@ -144,7 +144,7 @@ class FluxGrabApp(ctk.CTk):
 
         self.url_entry = ctk.CTkEntry(
             card, textvariable=self.url_var, height=48, corner_radius=16,
-            border_width=1, fg_color="#16233c", border_color="#27406f",
+            border_width=1, fg_color="#1e3044", border_color="#3b5570",
             placeholder_text="https://example.com/video",
         )
         self.url_entry.grid(row=1, column=0, padx=(22, 12), pady=(0, 14), sticky="ew")
@@ -152,7 +152,7 @@ class FluxGrabApp(ctk.CTk):
 
         self.fetch_button = ctk.CTkButton(
             card, text="Получить информацию", width=190, height=48, corner_radius=16,
-            fg_color="#4c7df0", hover_color="#5d8cf5", command=self.on_fetch_info,
+            fg_color="#65d6bb", text_color="#0d2924", hover_color="#82e2cb", command=self.on_fetch_info,
         )
         self.fetch_button.grid(row=1, column=1, padx=(0, 22), pady=(0, 14), sticky="e")
 
@@ -165,14 +165,14 @@ class FluxGrabApp(ctk.CTk):
         self.history_menu = ctk.CTkOptionMenu(
             card, values=self.history_items or ["История пока пуста"],
             command=self.on_history_select, variable=self.history_var,
-            height=42, corner_radius=14, fg_color="#16233c",
-            button_color="#223659", button_hover_color="#2f4b7f",
-            dropdown_fg_color="#16233c",
+            height=42, corner_radius=14, fg_color="#1e3044",
+            button_color="#31475f", button_hover_color="#2f4b7f",
+            dropdown_fg_color="#1e3044",
         )
         self.history_menu.grid(row=3, column=0, columnspan=2, padx=22, pady=(0, 18), sticky="ew")
 
     def _build_controls(self) -> None:
-        card = ctk.CTkFrame(self.left_panel, corner_radius=24, fg_color="#0f1728")
+        card = ctk.CTkFrame(self.left_panel, corner_radius=24, fg_color="#152231")
         card.grid(row=2, column=0, padx=22, pady=14, sticky="ew")
         card.grid_columnconfigure(0, weight=1)
         card.grid_columnconfigure(1, weight=1)
@@ -199,16 +199,16 @@ class FluxGrabApp(ctk.CTk):
 
         ctk.CTkEntry(
             card, textvariable=self.save_dir_var, height=44, corner_radius=14,
-            border_width=1, fg_color="#16233c", border_color="#27406f",
+            border_width=1, fg_color="#1e3044", border_color="#3b5570",
         ).grid(row=1, column=1, padx=22, pady=(0, 10), sticky="ew")
 
         ctk.CTkButton(
             card, text="Выбрать папку", height=42, corner_radius=14,
-            fg_color="#203253", hover_color="#29426d", command=self.choose_save_dir,
+            fg_color="#2b4056", hover_color="#3b566f", command=self.choose_save_dir,
         ).grid(row=2, column=1, padx=22, pady=(0, 18), sticky="ew")
 
     def _build_queue_card(self) -> None:
-        card = ctk.CTkFrame(self.left_panel, corner_radius=24, fg_color="#0f1728")
+        card = ctk.CTkFrame(self.left_panel, corner_radius=24, fg_color="#152231")
         card.grid(row=3, column=0, padx=22, pady=14, sticky="nsew")
         card.grid_columnconfigure(0, weight=1)
         card.grid_rowconfigure(2, weight=1)
@@ -225,13 +225,13 @@ class FluxGrabApp(ctk.CTk):
 
         self.start_all_button = ctk.CTkButton(
             hdr, text="▶  Скачать всё", width=130, height=34, corner_radius=12,
-            fg_color="#1db977", hover_color="#23cb84", command=self._start_queue,
+            fg_color="#65d6bb", text_color="#0d2924", hover_color="#82e2cb", command=self._start_queue,
         )
         self.start_all_button.grid(row=0, column=1, padx=(8, 0))
 
         ctk.CTkButton(
             hdr, text="Очистить", width=90, height=34, corner_radius=12,
-            fg_color="#203253", hover_color="#29426d", command=self._clear_done,
+            fg_color="#2b4056", hover_color="#3b566f", command=self._clear_done,
         ).grid(row=0, column=2, padx=(6, 0))
 
         # Format selector + add button
@@ -241,22 +241,22 @@ class FluxGrabApp(ctk.CTk):
 
         self.format_menu = ctk.CTkOptionMenu(
             fadd, values=["Лучший доступный формат"], variable=self.format_var,
-            height=44, corner_radius=14, fg_color="#16233c",
-            button_color="#223659", button_hover_color="#2f4b7f",
-            dropdown_fg_color="#16233c",
+            height=44, corner_radius=14, fg_color="#1e3044",
+            button_color="#31475f", button_hover_color="#2f4b7f",
+            dropdown_fg_color="#1e3044",
         )
         self.format_menu.grid(row=0, column=0, sticky="ew", padx=(0, 8))
 
         self.add_queue_button = ctk.CTkButton(
             fadd, text="＋  В очередь", width=130, height=44, corner_radius=14,
-            fg_color="#4c7df0", hover_color="#5d8cf5", command=self.on_add_to_queue,
+            fg_color="#65d6bb", text_color="#0d2924", hover_color="#82e2cb", command=self.on_add_to_queue,
         )
         self.add_queue_button.grid(row=0, column=1)
 
         # Scrollable queue list
         self.queue_scroll = ctk.CTkScrollableFrame(
-            card, corner_radius=16, fg_color="#16233c",
-            scrollbar_button_color="#223659",
+            card, corner_radius=16, fg_color="#1e3044",
+            scrollbar_button_color="#31475f",
             scrollbar_button_hover_color="#2f4b7f",
         )
         self.queue_scroll.grid(row=2, column=0, padx=22, pady=(0, 10), sticky="nsew")
@@ -285,7 +285,7 @@ class FluxGrabApp(ctk.CTk):
         self.status_subtitle.grid(row=4, column=0, padx=22, pady=(0, 16), sticky="w")
 
     def _build_video_card(self) -> None:
-        card = ctk.CTkFrame(self.right_panel, corner_radius=24, fg_color="#121a2b")
+        card = ctk.CTkFrame(self.right_panel, corner_radius=24, fg_color="#172333")
         card.grid(row=0, column=0, padx=22, pady=(22, 12), sticky="ew")
         card.grid_columnconfigure(0, weight=1)
 
@@ -296,7 +296,7 @@ class FluxGrabApp(ctk.CTk):
 
         self.preview_label = ctk.CTkLabel(
             card, text="Превью появится здесь", height=202, corner_radius=18,
-            fg_color="#16233c", text_color="#7f93bb",
+            fg_color="#1e3044", text_color="#a7bbd1",
         )
         self.preview_label.grid(row=1, column=0, padx=20, pady=(0, 16), sticky="ew")
 
@@ -314,7 +314,7 @@ class FluxGrabApp(ctk.CTk):
         self.meta_label.grid(row=3, column=0, padx=20, pady=(0, 18), sticky="w")
 
     def _build_formats_card(self) -> None:
-        card = ctk.CTkFrame(self.right_panel, corner_radius=24, fg_color="#121a2b")
+        card = ctk.CTkFrame(self.right_panel, corner_radius=24, fg_color="#172333")
         card.grid(row=1, column=0, padx=22, pady=12, sticky="nsew")
         card.grid_columnconfigure(0, weight=1)
         card.grid_rowconfigure(1, weight=1)
@@ -334,7 +334,7 @@ class FluxGrabApp(ctk.CTk):
         self.ffmpeg_label.grid(row=1, column=0, pady=(6, 0), sticky="w")
 
         self.formats_list = ctk.CTkTextbox(
-            card, corner_radius=18, fg_color="#16233c",
+            card, corner_radius=18, fg_color="#1e3044",
             text_color="#dce6ff", border_width=0, wrap="word",
         )
         self.formats_list.grid(row=1, column=0, padx=20, pady=(0, 20), sticky="nsew")
@@ -346,7 +346,7 @@ class FluxGrabApp(ctk.CTk):
         existing = [e for e in self._queue if e.frame is not None]
         row_idx = len(existing)
 
-        frame = ctk.CTkFrame(self.queue_scroll, corner_radius=12, fg_color="#1a2840")
+        frame = ctk.CTkFrame(self.queue_scroll, corner_radius=12, fg_color="#1c2d40")
         frame.grid(row=row_idx, column=0, padx=8, pady=4, sticky="ew")
         frame.grid_columnconfigure(1, weight=1)
         entry.frame = frame
@@ -369,21 +369,21 @@ class FluxGrabApp(ctk.CTk):
 
         fmt_lbl = ctk.CTkLabel(
             frame, text=entry.format_label,
-            font=ctk.CTkFont(size=11), text_color="#7f93bb", anchor="w",
+            font=ctk.CTkFont(size=11), text_color="#a7bbd1", anchor="w",
         )
         fmt_lbl.grid(row=1, column=1, padx=(0, 8), pady=(1, 0), sticky="ew")
         entry.fmt_lbl = fmt_lbl
 
         pbar = ctk.CTkProgressBar(
             frame, height=6, corner_radius=4,
-            progress_color="#4c7df0", fg_color="#223659",
+            progress_color="#65d6bb", fg_color="#31475f",
         )
         pbar.set(0)
         pbar.grid(row=2, column=1, padx=(0, 8), pady=(6, 0), sticky="ew")
         pbar.grid_remove()
         entry.progress_bar = pbar
 
-        pct_lbl = ctk.CTkLabel(frame, text="", font=ctk.CTkFont(size=11), text_color="#7f93bb", anchor="w")
+        pct_lbl = ctk.CTkLabel(frame, text="", font=ctk.CTkFont(size=11), text_color="#a7bbd1", anchor="w")
         pct_lbl.grid(row=3, column=1, padx=(0, 8), pady=(2, 0), sticky="ew")
         pct_lbl.grid_remove()
         entry.pct_lbl = pct_lbl
@@ -397,7 +397,7 @@ class FluxGrabApp(ctk.CTk):
 
         action_btn = ctk.CTkButton(
             frame, text="✕", width=30, height=30, corner_radius=8,
-            fg_color="#1e2e4a", hover_color="#2f4060",
+            fg_color="#273d53", hover_color="#2f4060",
             command=lambda e=entry: self._remove_queue_item(e),
         )
         action_btn.grid(row=0, column=3, padx=(0, 10), pady=(10, 0))
@@ -429,7 +429,7 @@ class FluxGrabApp(ctk.CTk):
         elif entry.status == "done":
             entry.status_lbl.configure(text="Готово ✓", text_color=color)
             entry.progress_bar.set(1.0)
-            entry.progress_bar.configure(progress_color="#1db977")
+            entry.progress_bar.configure(progress_color="#65d6bb")
             entry.pct_lbl.configure(text="100%")
             entry.action_btn.configure(
                 text="📁",
@@ -467,7 +467,7 @@ class FluxGrabApp(ctk.CTk):
         entry.error_lbl.grid_remove()
         entry.progress_bar.grid_remove()
         entry.pct_lbl.grid_remove()
-        entry.progress_bar.configure(progress_color="#4c7df0")
+        entry.progress_bar.configure(progress_color="#65d6bb")
         entry.action_btn.configure(text="✕", command=lambda e=entry: self._remove_queue_item(e))
         self._update_queue_item_ui(entry)
         if not self._queue_running:
