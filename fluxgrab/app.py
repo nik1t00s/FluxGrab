@@ -1,11 +1,15 @@
-import customtkinter as ctk
+"""Compatibility launcher for the previous Python entrypoint."""
+from pathlib import Path
+import subprocess
 
-from fluxgrab.ui.main_window import FluxGrabApp
+
+def run():
+    root = Path(__file__).resolve().parents[1]
+    executable = root / 'dist' / 'win-unpacked' / 'FluxGrab.exe'
+    if not executable.is_file():
+        raise SystemExit('FluxGrab.exe не найден. Соберите приложение через npm run dist.')
+    subprocess.Popen([str(executable)], cwd=executable.parent)
 
 
-def run() -> None:
-    ctk.set_appearance_mode("dark")
-    ctk.set_default_color_theme("blue")
-
-    app = FluxGrabApp()
-    app.mainloop()
+if __name__ == '__main__':
+    run()
